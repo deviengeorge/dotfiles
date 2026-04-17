@@ -12,7 +12,6 @@ Arch Linux + Hyprland + Noctalia Shell dotfiles, managed with [GNU Stow](https:/
 | Terminal | [Kitty](https://sw.kovidgoyal.net/kitty/) |
 | Shell (CLI) | Zsh |
 | Editor | [Neovim](https://neovim.io/) |
-| Launcher | [Rofi](https://github.com/lbonn/rofi) (Wayland fork) |
 | File Manager | [Yazi](https://yazi-rs.github.io/) |
 | Fetch | [Fastfetch](https://github.com/fastfetch-cli/fastfetch) |
 
@@ -22,13 +21,11 @@ Arch Linux + Hyprland + Noctalia Shell dotfiles, managed with [GNU Stow](https:/
 |---------|----------|
 | `hypr` | Hyprland config, keybinds, window rules, scripts, animations |
 | `kitty` | Kitty terminal config and themes |
-| `rofi` | Rofi launcher themes and config |
-| `noctalia` | Noctalia Shell settings, colorschemes, plugins |
+| `noctalia` | Noctalia Shell settings and colorschemes |
 | `nvim` | Neovim config |
 | `fastfetch` | Fastfetch config and logo |
 | `yazi` | Yazi file manager config |
 | `zsh` | `.zshrc`, `.zprofile`, and `.zsh/` modules (aliases, hooks, etc.) |
-| `git` | `.gitconfig` |
 
 ## Install
 
@@ -38,7 +35,7 @@ git clone git@github.com:deviengeorge/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 
 # Stow everything
-stow hypr kitty rofi noctalia nvim fastfetch yazi zsh git -t ~
+stow hypr kitty noctalia nvim fastfetch yazi zsh -t ~
 
 # Or stow individually
 stow hypr -t ~
