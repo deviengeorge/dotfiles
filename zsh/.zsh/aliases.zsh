@@ -1,0 +1,5 @@
+alias nvimconfig='nvf ~/.config/nvim'
+alias hyprconfig='nvf ~/.config/hypr'
+alias zshconfig='nvf ~/.zsh'
+alias roficonfig='nvf ~/.config/rofi'
+alias reload='source ~/.zshrc'
