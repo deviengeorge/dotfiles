@@ -13,3 +13,4 @@ id_ed25519*
 .env
 .env.*
 yazi/.config/yazi/plugins/
+hypremoji/.config/hypremoji/recents.json
