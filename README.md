@@ -1,81 +1,137 @@
-# dotfiles
+<!--
+  Arch Linux Hyprland dotfiles · Noctalia Shell · Hyprland Lua config · Kitty · Neovim (LazyVim) · Yazi · Zsh · GNU Stow · one-line installer
+-->
+<div align="center">
 
-Arch Linux + Hyprland + Noctalia Shell dotfiles, managed with [GNU Stow](https://www.gnu.org/software/stow/).
+<img src="assets/og.png" alt="Arch Linux Hyprland dotfiles with Noctalia Shell, Kitty, Neovim, Yazi and Zsh" width="100%">
 
-## Stack
+# Hyprland + Noctalia dotfiles
 
-| Component | Tool |
-|-----------|------|
-| OS | Arch Linux |
-| WM | [Hyprland](https://hyprland.org/) |
-| Shell (Desktop) | [Noctalia Shell](https://github.com/noctalia-dev/noctalia-shell) (Quickshell) |
-| Terminal | [Kitty](https://sw.kovidgoyal.net/kitty/) |
-| Shell (CLI) | Zsh |
-| Editor | [Neovim](https://neovim.io/) |
-| File Manager | [Yazi](https://yazi-rs.github.io/) |
-| Fetch | [Fastfetch](https://github.com/fastfetch-cli/fastfetch) |
+**Arch Linux rice: Hyprland (Lua config), Noctalia Shell, Kitty, Neovim, Yazi and Zsh. Installs with one command.**
 
-## Packages
+[![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)](https://archlinux.org)
+[![Hyprland](https://img.shields.io/badge/Hyprland-58E1FF?style=for-the-badge&logoColor=black)](https://hyprland.org)
+[![Neovim](https://img.shields.io/badge/Neovim-57A143?style=for-the-badge&logo=neovim&logoColor=white)](https://neovim.io)
+[![Zsh](https://img.shields.io/badge/Zsh-F15A24?style=for-the-badge&logo=zsh&logoColor=white)](https://www.zsh.org)
+[![Stars](https://img.shields.io/github/stars/deviengeorge/dotfiles?style=for-the-badge&color=ffafd2&labelColor=1d1619)](https://github.com/deviengeorge/dotfiles/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/deviengeorge/dotfiles?style=for-the-badge&color=8cd5b3&labelColor=1d1619)](https://github.com/deviengeorge/dotfiles/commits/main)
 
-| Package | Contents |
-|---------|----------|
-| `hypr` | Hyprland config, keybinds, window rules, scripts, animations |
-| `kitty` | Kitty terminal config and themes |
-| `noctalia` | Noctalia Shell settings and colorschemes |
-| `nvim` | Neovim config |
-| `fastfetch` | Fastfetch config and logo |
-| `yazi` | Yazi file manager config |
-| `zsh` | `.zshrc`, `.zprofile`, and `.zsh/` modules (aliases, hooks, etc.) |
+[Install](#-install) · [Stack](#-stack) · [Keybinds](#%EF%B8%8F-keybinds) · [Structure](#-structure)
 
-## Install
+</div>
+
+## ⚡ Install
 
 ```bash
-# Clone
-git clone git@github.com:deviengeorge/dotfiles.git ~/dotfiles
+bash <(curl -fsSL https://raw.githubusercontent.com/deviengeorge/dotfiles/main/install.sh)
+```
+
+What it does:
+
+1. Installs the packages with `pacman` (asks for your password).
+2. Installs oh-my-zsh, zsh-autosuggestions and zsh-syntax-highlighting.
+3. Clones this repo to `~/dotfiles`.
+4. Moves any config it would overwrite to `~/.dotfiles-backup/<date>/`.
+5. Links every config into `~` with GNU Stow.
+
+Options:
+
+```bash
+# Only link the configs, install nothing
+SKIP_PACKAGES=1 bash <(curl -fsSL https://raw.githubusercontent.com/deviengeorge/dotfiles/main/install.sh)
+
+# Clone somewhere else
+DOTFILES_DIR=~/src/dotfiles bash <(curl -fsSL https://raw.githubusercontent.com/deviengeorge/dotfiles/main/install.sh)
+```
+
+<details>
+<summary>Manual install</summary>
+
+```bash
+git clone https://github.com/deviengeorge/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-
-# Stow everything
-stow hypr kitty noctalia nvim fastfetch yazi zsh -t ~
-
-# Or stow individually
-stow hypr -t ~
+stow hypr kitty noctalia nvim fastfetch yazi zsh -t ~   # all
+stow hypr -t ~                                          # one
+stow -D hypr -t ~                                       # remove links
 ```
 
-## Unstow
+</details>
 
-```bash
-# Remove symlinks for a package
-stow -D hypr -t ~
+## 🧩 Stack
+
+| | Tool | Notes |
+|---|---|---|
+| 🪟 Compositor | [Hyprland](https://hyprland.org) | Lua config (0.56+), 9 animation presets, laptop and external monitor scripts |
+| 🐚 Desktop shell | [Noctalia](https://github.com/noctalia-dev/noctalia-shell) | Bar, launcher, notifications, wallpaper and Material You colors |
+| 💻 Terminal | [Kitty](https://sw.kovidgoyal.net/kitty) | Colors follow the Noctalia theme |
+| ✍️ Editor | [Neovim](https://neovim.io) | LazyVim with Neogit and Snacks explorer |
+| 📁 Files | [Yazi](https://yazi-rs.github.io) | Noctalia flavor |
+| ⌨️ Shell | Zsh | oh-my-zsh, Starship, fzf |
+| 📊 Fetch | [Fastfetch](https://github.com/fastfetch-cli/fastfetch) | Several layouts in `themes/` |
+| 🚀 Launcher | [Fuzzel](https://codeberg.org/dnkl/fuzzel) | `Super + D` |
+
+## ⌨️ Keybinds
+
+Press `Super + /` for the full cheatsheet.
+
+| Key | Action |
+|---|---|
+| `Super + Return` | Terminal |
+| `Super + D` | App launcher |
+| `Super + B` | Browser |
+| `Super + E` | File manager |
+| `Super + Q` | Close window |
+| `Super + Shift + F` | Fullscreen |
+| `Super + V` | Clipboard |
+| `Super + .` | Emoji picker |
+| `Super + ,` | Noctalia settings |
+| `Super + L` | Lock screen |
+| `Super + X` | Session menu |
+| `Super + Shift + T` | Light / dark theme |
+| `Super + Shift + A` | Animations menu |
+| `Super + P` | Display profiles |
+| `Super + Ctrl + S` / `A` | Move workspace to external / laptop monitor |
+| `Alt + W` | Wallpaper picker |
+| `Ctrl + Alt + W` | Random wallpaper |
+| `Print` | Screenshot and annotate |
+| `Super + Shift + Print` | Screenshot an area |
+| `Super + 1-0` | Switch workspace |
+| `Super + Shift + 1-0` | Move window to workspace |
+
+## 🗂️ Structure
+
+Each folder is a Stow package that mirrors `~`:
+
+```
+dotfiles/
+├── hypr/       ~/.config/hypr       Hyprland: Lua config, keybinds, rules, scripts, animations
+├── noctalia/   ~/.config/noctalia   Noctalia Shell
+├── kitty/      ~/.config/kitty      Terminal and themes
+├── nvim/       ~/.config/nvim       LazyVim config
+├── yazi/       ~/.config/yazi       File manager and flavor
+├── fastfetch/  ~/.config/fastfetch  Fetch layouts
+├── zsh/        ~/.zshrc ~/.zshenv ~/.zprofile ~/.zsh/
+└── install.sh  One-line installer
 ```
 
-## Adding a new package
+### Secrets
+
+API keys go in `~/.zsh_secrets`, which `.zshrc` loads and git ignores:
 
 ```bash
-# Example: adding btop
+echo "export EXA_API_KEY='...'" >> ~/.zsh_secrets && chmod 600 ~/.zsh_secrets
+```
+
+### Adding a package
+
+```bash
 mkdir -p ~/dotfiles/btop/.config
 mv ~/.config/btop ~/dotfiles/btop/.config/
 cd ~/dotfiles && stow btop -t ~
 ```
 
-## Key Bindings (Hyprland)
+## 🙏 Credits
 
-| Key | Action |
-|-----|--------|
-| `Super + Return` | Terminal (Kitty) |
-| `Super + D` | App Launcher (Rofi) |
-| `Super + B` | Browser |
-| `Super + E` | File Manager |
-| `Super + Q` | Close Window |
-| `Super + V` | Clipboard |
-| `Super + ,` | Noctalia Settings |
-| `Super + .` | Emoji Picker |
-| `Super + L` | Lock Screen |
-| `Super + X` | Session Menu |
-| `Super + T` | Theme Switcher (Wallust) |
-| `Super + 1-0` | Switch Workspace |
-| `Super + Shift + 1-0` | Move to Workspace |
-| `Ctrl + Alt + W` | Random Wallpaper |
+Started from [JaKooLit/Hyprland-Dots](https://github.com/JaKooLit/Hyprland-Dots), then rebuilt for Noctalia Shell and the Hyprland Lua config.
 
-## Credits
-
-Base config from [JaKooLit/Hyprland-Dots](https://github.com/JaKooLit/Hyprland-Dots), cleaned up for Noctalia Shell.
+<div align="center"><sub>If this helped you, a ⭐ helps others find it.</sub></div>
