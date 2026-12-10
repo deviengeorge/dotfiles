@@ -1,0 +1,15 @@
+*.bak
+*.bak*
+*.bak-*
+_archive-*/
+lua-staging/
+hypr/.config/hypr/animations/archive/
+.zsh_secrets
+*secret*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.env
+.env.*
+yazi/.config/yazi/plugins/
