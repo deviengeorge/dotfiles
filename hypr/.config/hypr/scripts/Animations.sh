@@ -1,31 +1,43 @@
 #!/usr/bin/env bash
-# /* ---- 💫 https://github.com/JaKooLit 💫 ---- */  ##
-# For applying Animations from different users
+# Animation preset picker (fuzzel). Copies the chosen preset into
+# UserAnimations.conf (hyprlang session) or UserAnimations.lua (Lua session)
+# and reloads Hyprland.
+. "$HOME/.config/hypr/scripts/hypr-compat.sh" # hc_is_lua: which config format this session runs
 
-# Check if rofi is already running
-if pidof rofi > /dev/null; then
-  pkill rofi
-fi
+pkill -x fuzzel && exit 0
 
-# Variables
-iDIR="$HOME/.config/swaync/images"
-SCRIPTSDIR="$HOME/.config/hypr/scripts"
 animations_dir="$HOME/.config/hypr/animations"
-UserConfigs="$HOME/.config/hypr/UserConfigs"
-rofi_theme="$HOME/.config/rofi/config-Animations.rasi"
-msg='❗NOTE:❗ This will copy animations into UserAnimations.conf'
-# list of animation files, sorted alphabetically with numbers first
-animations_list=$(find -L "$animations_dir" -maxdepth 1 -type f | sed 's/.*\///' | sed 's/\.conf$//' | sort -V)
+if hc_is_lua; then ext=lua; cmt='--'; else ext=conf; cmt='#'; fi
+target="$HOME/.config/hypr/UserConfigs/UserAnimations.$ext"
+ipc="$HOME/.config/hypr/scripts/nipc.sh"
 
-# Rofi Menu
-chosen_file=$(echo "$animations_list" | rofi -i -dmenu -config $rofi_theme -mesg "$msg")
+current=""
+entries=""
+while IFS= read -r f; do
+  name=$(basename "$f" ".$ext")
+  # "ML4W - fast" -> "ML4W  ·  fast"; "03- Disable Animation" -> "Disable Animation"
+  label=$(sed -E 's/^[0-9]+- ?//; s/ - /  ·  /' <<<"$name")
+  # First sentence of the preset's leading "# ..." comment, if any
+  desc=$(sed -nE "1s/^$cmt *([^.:]*).*/\\1/p" "$f")
+  if cmp -s "$f" "$target"; then
+    mark="●"; current="$label"
+  else
+    mark="○"
+  fi
+  entries+="$mark  $(printf '%-9s' "$label")${desc:+   $desc}"$'\t'"$f"$'\n'
+done < <(find -L "$animations_dir" -maxdepth 1 -type f -name "*.$ext" | sort -V)
 
-# Check if a file was selected
-if [[ -n "$chosen_file" ]]; then
-    full_path="$animations_dir/$chosen_file.conf"    
-    cp "$full_path" "$UserConfigs/UserAnimations.conf"    
-    notify-send -u low -i "$iDIR/ja.png" "$chosen_file" "Hyprland Animation Loaded"
-fi
+chosen=$(printf '%s' "$entries" | fuzzel --dmenu \
+  --prompt "󰄛  " \
+  --placeholder "Search animations…" \
+  --mesg "Current: ${current:-custom}" \
+  --with-nth=1 --accept-nth=2 \
+  --select "● " \
+  --no-sort --counter --minimal-lines \
+  --width 58 --lines 9 --selection-radius 6)
 
-sleep 1
-"$SCRIPTSDIR/RefreshNoWaybar.sh"
+[[ -n "$chosen" && -f "$chosen" ]] || exit 0
+
+cp -- "$chosen" "$target"
+hyprctl reload >/dev/null
+"$ipc" toast send "{\"title\": \"Animations\", \"body\": \"$(basename "$chosen" ".$ext")\", \"icon\": \"sparkles\"}"

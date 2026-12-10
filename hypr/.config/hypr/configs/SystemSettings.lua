@@ -1,0 +1,168 @@
+-- SystemSettings.conf
+-- Translated from configs/SystemSettings.conf (hyprlang) for the Hyprland 0.56+ Lua config.
+
+local HOME = os.getenv("HOME")
+-- /* ---- 💫 https://github.com/JaKooLit 💫 ---- */  #
+-- Default settings
+-- This is where you put your own settings as this will not be touched during update
+-- if the upgrade.sh is used.
+
+-- refer to Hyprland wiki for more info https://wiki.hyprland.org/Configuring/Variables/
+-- NOTE: some settings are in ~/.config/hypr/UserConfigs/UserDecorAnimations.conf
+
+local scriptsDir = HOME .. "/.config/hypr/scripts"
+
+hl.config({
+    dwindle = {
+        preserve_split = true,
+        -- smart_split = true
+        special_scale_factor = 1.0,
+    },
+})
+
+hl.config({
+    master = {
+        new_status = "master",
+        new_on_top = true,
+        mfact = 0.5,
+    },
+})
+
+hl.config({
+    general = {
+        resize_on_border = true,
+        layout = "dwindle",
+    },
+})
+
+hl.config({
+    input = {
+        kb_layout = "us,ara",
+        kb_variant = "",
+        kb_model = "",
+        kb_options = "grp:win_space_toggle",
+        kb_rules = "",
+        repeat_rate = 50,
+        repeat_delay = 300,
+
+        sensitivity = 0, -- mouse sensitivity
+        -- accel_profile =     # flat or adaptive or blank or EMPTY means libinput’s default mode
+        numlock_by_default = true,
+        left_handed = false,
+        follow_mouse = 1,
+        float_switch_override_focus = false,
+
+        touchpad = {
+            disable_while_typing = true,
+            natural_scroll = true,
+            scroll_factor = 0.6,
+            clickfinger_behavior = false,
+            middle_button_emulation = false,
+            tap_to_click = true,
+            drag_lock = false,
+        },
+
+        -- below for devices with touchdevice ie. touchscreen
+        touchdevice = {
+            enabled = true,
+        },
+
+        -- below is for table see link above for proper variables
+        tablet = {
+            transform = 0,
+            left_handed = false,
+        },
+    },
+})
+
+-- plugin { ... }: not translated, see NOTES.md (hyprexpo is not loaded;
+-- an unknown plugin.* key is a hard error in Lua). Original block:
+-- (plugin:hyprexpo) {
+-- columns = 3
+-- gap_size = 5
+-- bg_col = rgb(111111)
+-- workspace_method = center current -- [center current/first 1...]
+-- }
+
+hl.config({
+    gestures = {
+        workspace_swipe_distance = 500,
+        workspace_swipe_invert = true,
+        workspace_swipe_min_speed_to_force = 30,
+        workspace_swipe_cancel_ratio = 0.5,
+        workspace_swipe_create_new = true,
+        workspace_swipe_forever = true,
+        -- workspace_swipe_use_r = true #uncomment if wanted a forever create a new workspace with swipe right
+
+        -- 4-finger zoom gestures disabled — too easy to trigger by accident
+        -- gesture = 4, up, dispatcher, exec, hyprctl keyword cursor:zoom_factor "$(hyprctl getoption cursor:zoom_factor | awk 'NR==1 {factor = $2; if (factor < 1) {factor = 1}; print factor * 1.5}')"
+        -- gesture = 4, down, dispatcher, exec, hyprctl keyword cursor:zoom_factor "$(hyprctl getoption cursor:zoom_factor | awk 'NR==1 {factor = $2; if (factor < 1) {factor = 1}; print factor / 1.5}')"
+        -- gesture = 3, up, dispatcher, exec, $scriptsDir/OverviewToggle.sh
+        -- gesture = 3, up, dispatcher, exec, qs ipc -c noctalia-shell call launcher toggle
+        -- gesture = 3, down, dispatcher, togglefloating
+    },
+})
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+hl.gesture({ fingers = 3, direction = "down", action = function() hl.dispatch(hl.dsp.exec_cmd("~/.config/hypr/UserScripts/ShowDesktop.sh")) end })
+
+hl.config({
+    misc = {
+        disable_hyprland_logo = true,
+        disable_splash_rendering = true,
+        vrr = 2,
+        mouse_move_enables_dpms = false,
+        enable_swallow = false,
+        swallow_regex = "^(kitty)$",
+        focus_on_activate = false,
+        initial_workspace_tracking = 0,
+        middle_click_paste = false,
+        enable_anr_dialog = true, -- Application not Responding (ANR)
+        anr_missed_pings = 15, -- ANR Threshold default 1 is too low
+        allow_session_lock_restore = true, -- Prevent lockscreen crash when resume from suspend
+        -- This only works with HL v0.53+
+        on_focus_under_fullscreen = 1,
+        -- 0 - Default, no change
+        -- 1 - New focused window takes over fullscreen (Windows-like Alt-Tab)
+        -- 2 - New focused window stays behind the fullscreen one
+    },
+})
+
+-- opengl {
+--  nvidia_anti_flicker = true
+-- }
+
+hl.config({
+    binds = {
+        workspace_back_and_forth = true,
+        allow_workspace_cycles = true,
+        pass_mouse_when_bound = false,
+        hide_special_on_workspace_change = true,
+    },
+})
+
+-- Could help when scaling and not pixelating
+hl.config({
+    xwayland = {
+        enabled = true,
+        force_zero_scaling = true,
+    },
+})
+
+hl.config({
+    render = {
+        direct_scanout = 0,
+    },
+})
+
+hl.config({
+    cursor = {
+        sync_gsettings_theme = true,
+        no_hardware_cursors = 1, -- change to 1 if want to disable
+        enable_hyprcursor = false,
+        warp_on_change_workspace = 2,
+        no_warps = false,
+    },
+})
+
+-- touchpad-numpad: keys typed via wtype must not inherit the held Left Ctrl
+hl.config({ input = { virtualkeyboard = { share_states = 0 } } })
