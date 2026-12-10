@@ -1,0 +1,4 @@
+#!/bin/sh
+# island-ipc notify <kind> <title> <body> | meter <kind> <title> <0..1> | dismiss
+# ponytail: qs can't find systemd-started instances by name, so go by the unit's PID
+exec qs ipc --pid "$(systemctl --user show -p MainPID --value island.service)" call island "$@"

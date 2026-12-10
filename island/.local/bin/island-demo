@@ -1,0 +1,24 @@
+#!/bin/sh
+# cycle through every island case (D=seconds between, default 2.5)
+q() { island-ipc "$@"; }
+n() { q notify "$@"; sleep "${D:-2.5}"; }
+ramp() { for v in $3; do q meter "$1" "$2" $v; sleep 0.18; done; sleep 2; }
+n special "WhatsApp" "special workspace"
+n special "Telegram" "special workspace"
+n lang "Arabic" ""
+n lang "English (US)" ""
+ramp volume Volume "0.2 0.35 0.5 0.65 0.8"
+q meter muted Muted 0; sleep 2.5
+ramp brightness Brightness "0.9 0.7 0.5 0.6 0.8"
+n micoff "Microphone off" ""
+n micon "Microphone on" ""
+n copy "Copied" "git push origin main"
+n charging "Charging" "64%"
+n music "Digital Love" "Daft Punk"
+n done "Build passed" "my-app · 42 tests"
+n error "Deploy failed" "nginx: config test failed"
+n reminder "Standup" "in 5 minutes"
+n data "2 GB used today" "2.01 GB"
+n offline "No internet" "network is down"
+n online "Connected" "internet is back"
+n hot "CPU is hot" "96°C"

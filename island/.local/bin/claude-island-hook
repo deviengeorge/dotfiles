@@ -1,0 +1,23 @@
+#!/bin/sh
+# Claude Code hook → dynamic island. Usage: claude-island-hook stop|notify  (hook JSON on stdin)
+# Only the main, interactive session reaches the island; the filters below mirror herdr's hook
+# (~/.claude/hooks/herdr-agent-state.sh): skip subagents (agent_id set) and SubagentStop.
+j=$(cat)
+# double-shot-latte's judge is a headless `claude --print` run started with this env var
+# (plugin hooks/claude-judge-continuation); its Stop is what showed "double-shot-latte"
+[ "$CLAUDE_HOOK_JUDGE_MODE" = "true" ] && exit 0
+[ -n "$(printf '%s' "$j" | jq -r '.agent_id // empty')" ] && exit 0
+[ "$(printf '%s' "$j" | jq -r '.hook_event_name // empty')" = "SubagentStop" ] && exit 0
+# Notification also fires for agent_completed, push_notification, plugin_notification,
+# elicitation_response, auth_success... while Claude keeps working. Only these four wait on you
+# (types from the installed claude.exe; hook field is notification_type).
+if [ "$1" = notify ]; then
+  case "$(printf '%s' "$j" | jq -r '.notification_type // empty')" in
+    permission_prompt|idle_prompt|agent_needs_input|worker_permission_prompt) ;;
+    *) exit 0 ;;
+  esac
+fi
+case "$1" in
+  stop)   exec "$HOME/.local/bin/island-ipc" notify claude "Finished" "$(basename "$(printf '%s' "$j" | jq -r '.cwd // empty')")" ;;
+  notify) exec "$HOME/.local/bin/island-ipc" notify claudeask "Needs you" "$(printf '%s' "$j" | jq -r '.message // "waiting for input"')" ;;
+esac

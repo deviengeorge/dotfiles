@@ -1,0 +1,14 @@
+[Unit]
+Description=Persist Hyprland log to the journal
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+# ponytail: journald owns rotation/retention, so no logrotate config and no file to clean up
+ExecStart=/bin/sh -c 'until d=$(ls -td "$XDG_RUNTIME_DIR"/hypr/*/ 2>/dev/null | head -1); [ -n "$d" ] && [ -f "$d/hyprland.log" ]; do sleep 1; done; exec tail -n +1 -F "$d/hyprland.log"'
+SyslogIdentifier=hyprland
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

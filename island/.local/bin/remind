@@ -1,0 +1,6 @@
+#!/bin/sh
+# remind 20m "standup" ["details"]
+[ $# -ge 2 ] || { echo 'usage: remind <delay e.g. 20m> "<title>" ["body"]'; exit 1; }
+systemd-run --user --quiet --on-active="$1" --timer-property=AccuracySec=1s \
+  "$HOME/.local/bin/island-ipc" notify reminder "$2" "${3:-}"
+echo "reminder in $1: $2"

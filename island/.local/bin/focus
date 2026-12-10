@@ -1,0 +1,7 @@
+#!/bin/sh
+# focus 25 | focus 25m | focus stop   → countdown ring in the dynamic island
+case "$1" in
+  stop|"") exec "$HOME/.local/bin/island-ipc" focusStop ;;
+  *) m=${1%m}; case "$m" in *[!0-9]*) echo "usage: focus <minutes>|stop" >&2; exit 1 ;; esac
+     exec "$HOME/.local/bin/island-ipc" focus "$m" ;;
+esac
