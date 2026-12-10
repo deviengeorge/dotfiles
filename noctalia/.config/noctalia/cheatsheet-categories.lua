@@ -1,0 +1,91 @@
+-- Keep tiny: kenn/keybind-cheatsheet hits its CPU limit on big files. Add `desc="..."` under a `-- N. Name` heading.
+-- 1. Apps
+desc="app launcher"
+desc="open default browser"
+desc="Open terminal"
+desc="file manager"
+desc="calculator"
+desc="emoji picker"
+desc="config menu"
+desc="wifi / network menu"
+desc="EasyEffects preset selector"
+desc="clipboard manager (noctalia)"
+-- 2. Shell & Session
+desc="Noctalia settings"
+desc="session menu (power/logout)"
+desc="lock screen"
+desc="switch shell noctalia/caelestia"
+desc="exit Hyprland"
+desc="sleep"
+desc="lid closed"
+desc="lid opened"
+desc="keybind cheatsheet"
+desc="animations menu"
+-- 3. Windows
+desc="close active window"
+desc="maximize window"
+desc="fullscreen"
+desc="toggle float"
+desc="toggle split (dwindle)"
+desc="toggle pseudo (dwindle)"
+desc="focused window 30% / back to 50-50"
+desc="window switcher"
+desc="toggle active window opacity"
+desc="move window"
+desc="resize window"
+-- 4. Focus, Move & Resize
+desc="resize "..n
+desc="move window "..n
+desc="swap window "..n
+desc="focus "..n
+-- 5. Workspaces
+desc="next workspace"
+desc="previous workspace"
+desc="move to previous workspace"
+desc="move to next workspace"
+desc="move silently to previous workspace"
+desc="move silently to next workspace"
+desc="toggle whatsapp workspace"
+desc="move to whatsapp workspace"
+desc="toggle telegram workspace"
+desc="move to telegram workspace"
+desc="workspace "..n
+desc="move to workspace "..n
+desc="move silently to workspace "..n
+-- 6. Screens
+desc="display profiles (nwg-displays)"
+desc="toggle laptop display"
+desc="focus laptop screen"
+desc="focus external screen"
+desc="move window to laptop screen"
+desc="move window to external screen"
+desc="swap workspaces between screens"
+desc="move workspace to external monitor"
+desc="move workspace to laptop monitor"
+desc="toggle slideshow mode"
+-- 7. Media & Hardware
+desc="volume up"
+desc="volume down"
+desc="mute speakers"
+desc="brightness up"
+desc="brightness down"
+desc="toggle mic + camera"
+desc="airplane mode"
+desc="pause"
+desc="play"
+desc="next track"
+desc="previous track"
+-- 8. Screenshots
+desc="screenshot now"
+desc="screenshot (area)"
+desc="screenshot in 5s"
+desc="screenshot in 10s"
+desc="screenshot active window"
+desc="screenshot + annotate (noctalia)"
+-- 9. Wallpaper & Emoji
+desc="random wallpaper"
+desc="toggle wallpaper rotation"
+desc="not my style wallpaper"
+desc="insert laugh emoji"
+desc="insert white heart emoji"
+desc="insert pleading emoji"
