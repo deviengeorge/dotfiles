@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Send a Telegram notification with the previous command's exit code
+# Usage:  some-command; notify "Hotel sync"
+#    or:  notify "Custom message"
+
+# Secrets live in ~/.zsh_secrets (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID), never in this file.
+[ -f "$HOME/.zsh_secrets" ] && . "$HOME/.zsh_secrets"
+BOT_TOKEN="${TELEGRAM_BOT_TOKEN:?set TELEGRAM_BOT_TOKEN in ~/.zsh_secrets}"
+CHAT_ID="${TELEGRAM_CHAT_ID:?set TELEGRAM_CHAT_ID in ~/.zsh_secrets}"
+
+EXIT_CODE=${PIPESTATUS[0]:-$?}
+LABEL="${1:-Command}"
+
+if [ "$EXIT_CODE" -eq 0 ]; then
+  ICON="✅"
+  STATUS="succeeded"
+else
+  ICON="❌"
+  STATUS="failed (exit $EXIT_CODE)"
+fi
+
+TEXT="${ICON} *${LABEL}* ${STATUS}"
+
+curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+  -d chat_id="$CHAT_ID" \
+  -d text="$TEXT" \
+  -d parse_mode="Markdown" > /dev/null 2>&1
