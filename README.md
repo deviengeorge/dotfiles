@@ -50,7 +50,7 @@ DOTFILES_DIR=~/src/dotfiles bash <(curl -fsSL https://raw.githubusercontent.com/
 ```bash
 git clone https://github.com/deviengeorge/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-stow hypr kitty noctalia nvim fastfetch yazi zsh -t ~   # all
+stow hypr kitty noctalia nvim fastfetch yazi zsh wallpick -t ~   # all
 stow hypr -t ~                                          # one
 stow -D hypr -t ~                                       # remove links
 ```
@@ -68,6 +68,7 @@ stow -D hypr -t ~                                       # remove links
 | 📁 Files | [Yazi](https://yazi-rs.github.io) | Noctalia flavor |
 | ⌨️ Shell | Zsh | oh-my-zsh, Starship, fzf |
 | 📊 Fetch | [Fastfetch](https://github.com/fastfetch-cli/fastfetch) | Several layouts in `themes/` |
+| 🖼️ Wallpapers | wallpick | `Alt + W`: Quickshell carousel over `~/Pictures/wallpapers`, light/dark tabs, sets via Noctalia |
 | 🚀 Launcher | [Fuzzel](https://codeberg.org/dnkl/fuzzel) | `Super + D` |
 
 ## ⌨️ Keybinds
@@ -110,6 +111,7 @@ dotfiles/
 ├── nvim/       ~/.config/nvim       LazyVim config
 ├── yazi/       ~/.config/yazi       File manager and flavor
 ├── fastfetch/  ~/.config/fastfetch  Fetch layouts
+├── wallpick/  ~/.local/bin + ~/.config/quickshell/wallpick   Alt+W wallpaper picker
 ├── zsh/        ~/.zshrc ~/.zshenv ~/.zprofile ~/.zsh/
 └── install.sh  One-line installer
 ```

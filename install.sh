@@ -8,7 +8,7 @@ set -euo pipefail
 
 REPO="https://github.com/deviengeorge/dotfiles.git"
 DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
-PKGS=(hypr kitty noctalia nvim fastfetch yazi zsh)
+PKGS=(hypr kitty noctalia nvim fastfetch yazi zsh wallpick)
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
 say() { printf '\033[1;35m==>\033[0m %s\n' "$*"; }
@@ -19,7 +19,7 @@ say() { printf '\033[1;35m==>\033[0m %s\n' "$*"; }
 if [ -z "${SKIP_PACKAGES:-}" ] && command -v pacman >/dev/null; then
   say "Installing packages (pacman asks for your password)"
   sudo pacman -S --needed --noconfirm git stow hyprland kitty zsh neovim yazi fastfetch \
-    noctalia fuzzel starship fzf ripgrep fd zoxide ttf-jetbrains-mono-nerd
+    noctalia quickshell fuzzel libvips starship fzf ripgrep fd zoxide ttf-jetbrains-mono-nerd
 fi
 
 # 2. oh-my-zsh + plugins used by .zshrc
