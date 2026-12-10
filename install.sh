@@ -4,11 +4,13 @@
 # Options (env vars):
 #   DOTFILES_DIR=~/dotfiles   where to clone
 #   SKIP_PACKAGES=1           only link configs, install nothing
+#   SKIP_EXTRAS=1             skip padnum and battery-buddy
+#   BUDDY_NAME="Sara"         name battery-buddy calls you
 set -euo pipefail
 
 REPO="https://github.com/deviengeorge/dotfiles.git"
 DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
-PKGS=(hypr kitty noctalia nvim fastfetch yazi zsh wallpick)
+PKGS=(hypr kitty noctalia nvim fastfetch yazi zsh wallpick noctalia-tools island hypremoji monitor-manager scripts)
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
 say() { printf '\033[1;35m==>\033[0m %s\n' "$*"; }
@@ -19,7 +21,8 @@ say() { printf '\033[1;35m==>\033[0m %s\n' "$*"; }
 if [ -z "${SKIP_PACKAGES:-}" ] && command -v pacman >/dev/null; then
   say "Installing packages (pacman asks for your password)"
   sudo pacman -S --needed --noconfirm git stow hyprland kitty zsh neovim yazi fastfetch \
-    noctalia quickshell fuzzel libvips starship fzf ripgrep fd zoxide ttf-jetbrains-mono-nerd
+    noctalia quickshell fuzzel libvips starship fzf ripgrep fd zoxide ttf-jetbrains-mono-nerd \
+    keyd pacman-contrib
 fi
 
 # 2. oh-my-zsh + plugins used by .zshrc
@@ -51,7 +54,26 @@ done
 [ -d "$BACKUP" ] && say "Old files saved in $BACKUP"
 
 # 5. Link
+# Real dirs first, so stow links files inside them instead of whole folders
+mkdir -p "$HOME/.config/systemd/user" "$HOME/.config/quickshell" "$HOME/.local/bin" "$HOME/bin"
 say "Linking: ${PKGS[*]}"
 stow --restow -t "$HOME" "${PKGS[@]}"
+systemctl --user daemon-reload 2>/dev/null || true
+
+# 6. keyd (Caps = Fn layer) lives in /etc, so it is copied, not linked
+if [ -z "${SKIP_PACKAGES:-}" ] && command -v keyd >/dev/null; then
+  say "Installing keyd config (asks for your password)"
+  sudo install -Dm644 system/keyd/default.conf /etc/keyd/default.conf
+  sudo systemctl enable --now keyd
+  sudo keyd reload
+fi
+
+# 7. Extras, each in its own repo
+if [ -z "${SKIP_EXTRAS:-}" ]; then
+  say "Installing padnum (touchpad numpad)"
+  curl -fsSL https://raw.githubusercontent.com/deviengeorge/padnum/main/install.sh | sh
+  say "Installing battery-buddy (low-battery popups)"
+  BUDDY_NAME="${BUDDY_NAME:-}" bash <(curl -fsSL https://raw.githubusercontent.com/deviengeorge/battery-buddy/main/install.sh)
+fi
 
 say "Done. Log out and pick Hyprland, or run: exec zsh"

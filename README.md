@@ -37,12 +37,20 @@ What it does:
 3. Clones this repo to `~/dotfiles`.
 4. Moves any config it would overwrite to `~/.dotfiles-backup/<date>/`.
 5. Links every config into `~` with GNU Stow.
+6. Copies the keyd config to `/etc/keyd` (Caps Lock = Fn layer).
+7. Installs the extras: [padnum](https://github.com/deviengeorge/padnum) and [battery-buddy](https://github.com/deviengeorge/battery-buddy).
 
 Options:
 
 ```bash
 # Only link the configs, install nothing
 SKIP_PACKAGES=1 bash <(curl -fsSL https://raw.githubusercontent.com/deviengeorge/dotfiles/main/install.sh)
+
+# Skip padnum and battery-buddy
+SKIP_EXTRAS=1 bash <(curl -fsSL https://raw.githubusercontent.com/deviengeorge/dotfiles/main/install.sh)
+
+# Set the name battery-buddy calls you
+BUDDY_NAME="Sara" bash <(curl -fsSL https://raw.githubusercontent.com/deviengeorge/dotfiles/main/install.sh)
 
 # Clone somewhere else
 DOTFILES_DIR=~/src/dotfiles bash <(curl -fsSL https://raw.githubusercontent.com/deviengeorge/dotfiles/main/install.sh)
@@ -54,7 +62,7 @@ DOTFILES_DIR=~/src/dotfiles bash <(curl -fsSL https://raw.githubusercontent.com/
 ```bash
 git clone https://github.com/deviengeorge/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-stow hypr kitty noctalia nvim fastfetch yazi zsh wallpick -t ~   # all
+stow $(ls -d */ | grep -v system) -t ~   # all (system/ goes to /etc by hand)
 stow hypr -t ~                                          # one
 stow -D hypr -t ~                                       # remove links
 ```
@@ -73,6 +81,11 @@ stow -D hypr -t ~                                       # remove links
 | ⌨️ Shell | Zsh | oh-my-zsh, Starship, fzf |
 | 📊 Fetch | [Fastfetch](https://github.com/fastfetch-cli/fastfetch) | Several layouts in `themes/` |
 | 🖼️ Wallpapers | wallpick | `Alt + W`: Quickshell carousel over `~/Pictures/wallpapers`, light/dark tabs, sets via Noctalia |
+| 🏝️ Dynamic island | Quickshell | Top-center popups: `focus 25` timer, `remind 20m "standup"`, Claude Code hook |
+| 🔢 Touchpad numpad | [padnum](https://github.com/deviengeorge/padnum) | Hold a key, touchpad becomes a numpad with volume and brightness sliders |
+| 🔋 Battery popups | [battery-buddy](https://github.com/deviengeorge/battery-buddy) | Funny low-battery popups that call you by name |
+| 😀 Emoji | hypremoji | Emoji picker style |
+| ⌨️ Keyboard | [keyd](https://github.com/rvaiya/keyd) | Tap Caps = Caps Lock, hold Caps = Fn layer |
 | 🚀 Launcher | [Fuzzel](https://codeberg.org/dnkl/fuzzel) | `Super + D` |
 
 ## ⌨️ Keybinds
@@ -116,6 +129,12 @@ dotfiles/
 ├── yazi/       ~/.config/yazi       File manager and flavor
 ├── fastfetch/  ~/.config/fastfetch  Fetch layouts
 ├── wallpick/  ~/.local/bin + ~/.config/quickshell/wallpick   Alt+W wallpaper picker
+├── noctalia-tools/  ~/bin             Bar helpers: kitty font size, update count, restart/sync
+├── island/     ~/.config/quickshell/island + ~/.local/bin   Dynamic island, focus, remind
+├── hypremoji/  ~/.config/hypremoji  Emoji picker style
+├── monitor-manager/  ~/.config/quickshell/monitor-manager   Monitor panel
+├── scripts/    ~/.local/bin         notify (Telegram; keys in ~/.zsh_secrets)
+├── system/     /etc (copied)        keyd config
 ├── zsh/        ~/.zshrc ~/.zshenv ~/.zprofile ~/.zsh/
 └── install.sh  One-line installer
 ```
@@ -125,7 +144,10 @@ dotfiles/
 API keys go in `~/.zsh_secrets`, which `.zshrc` loads and git ignores:
 
 ```bash
-echo "export EXA_API_KEY='...'" >> ~/.zsh_secrets && chmod 600 ~/.zsh_secrets
+echo "export EXA_API_KEY='...'"        >> ~/.zsh_secrets
+echo "export TELEGRAM_BOT_TOKEN='...'" >> ~/.zsh_secrets   # for notify
+echo "export TELEGRAM_CHAT_ID='...'"   >> ~/.zsh_secrets
+chmod 600 ~/.zsh_secrets
 ```
 
 ### Adding a package
