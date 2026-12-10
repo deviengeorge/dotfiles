@@ -16,9 +16,13 @@
 [![Stars](https://img.shields.io/github/stars/deviengeorge/dotfiles?style=for-the-badge&color=ffafd2&labelColor=1d1619)](https://github.com/deviengeorge/dotfiles/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/deviengeorge/dotfiles?style=for-the-badge&color=8cd5b3&labelColor=1d1619)](https://github.com/deviengeorge/dotfiles/commits/main)
 
-[Install](#-install) · [Stack](#-stack) · [Keybinds](#%EF%B8%8F-keybinds) · [Structure](#-structure)
+[Preview](#-preview) · [Install](#-install) · [Stack](#-stack) · [Keybinds](#%EF%B8%8F-keybinds) · [Structure](#-structure)
 
 </div>
+
+## 📸 Preview
+
+![Hyprland desktop with Kitty running fastfetch and Neovim editing the Lua keybinds, Noctalia theme](assets/desktop.webp)
 
 ## ⚡ Install
 
