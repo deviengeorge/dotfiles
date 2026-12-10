@@ -1,0 +1,10 @@
+#!/bin/bash
+# Noctalia bar: pending pacman + AUR updates as JSON. ponytail: no cache, checkupdates already uses its own temp db.
+list=$( { checkupdates 2>/dev/null; paru -Qua 2>/dev/null; } | sort -u)
+n=$(grep -c . <<<"$list")
+if [ "$n" -eq 0 ]; then
+  printf '{"text":"","tooltip":"System up to date","color":"none"}\n'
+else
+  tip=$(head -20 <<<"$list" | sed 's/"/\\"/g' | awk '{printf "%s\\n",$0}')
+  printf '{"text":"%s","tooltip":"%s updates (click to install)\\n%s","color":"primary"}\n' "$n" "$n" "$tip"
+fi

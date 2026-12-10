@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Rebuild ~/.config/quickshell/noctalia-shell as a symlink mirror of the packaged
+# shell, with local patched copies for the few files we override. Quickshell
+# prefers the user config dir, so the mirror wins over /etc/xdg.
+#
+# Re-run after every noctalia-shell package update.
+# To drop all overrides: rm -rf ~/.config/quickshell/noctalia-shell
+# ponytail: symlinks, not a copied fork — only patched files can drift.
+set -eu
+
+SRC=/etc/xdg/quickshell/noctalia-shell
+DST=${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/noctalia-shell
+
+# Files we patch: real copies, everything else symlinked.
+PATCHED=(Modules/Bar/Widgets/Workspace.qml Services/UI/WallpaperService.qml Services/Control/IPCService.qml)
+
+rm -rf "$DST"
+mkdir -p "$DST"
+(cd "$SRC" && find . -mindepth 1 -type d -exec mkdir -p "$DST/{}" \;)
+(cd "$SRC" && find . -type f -exec ln -s "$SRC/{}" "$DST/{}" \;)
+
+for f in "${PATCHED[@]}"; do
+  rm -f "$DST/$f"
+  cp "$SRC/$f" "$DST/$f"
+done
+
+# Workspaces: smaller digits only (pill label + badge label ratios).
+# Spacing/padding left at upstream values.
+sed -i -E \
+  -e 's/(readonly property real textRatio: )0\.50/\10.38/' \
+  -e 's/(pointSize: barFontSize \* )0\.75/\10.58/' \
+  "$DST/Modules/Bar/Widgets/Workspace.qml"
+
+# `wallpaper refreshAndSetNext` IPC (RejectWallpaper.sh): rescan the folder, then
+# advance once the scan finishes, so a just-moved file is never picked again.
+perl -0pi -e 's/^(  function restartRandomWallpaperTimer\(\) \{)/  function refreshAndSetNextWallpaper() {
+    refreshWallpapersList();
+    refreshThenAdvanceTimer.restart();
+  }
+
+  Timer {
+    id: refreshThenAdvanceTimer
+    interval: 50
+    repeat: true
+    onTriggered: {
+      if (!root.scanning) {
+        stop();
+        root.setNextWallpaper();
+      }
+    }
+  }
+
+$1/m or die "WallpaperService anchor missing\n"' "$DST/Services/UI/WallpaperService.qml"
+perl -0pi -e 's/^(    function random\(screen: string\) \{)/    function refreshAndSetNext() {
+      if (Settings.data.wallpaper.enabled) {
+        WallpaperService.refreshAndSetNextWallpaper();
+      }
+    }
+
+$1/m or die "IPCService anchor missing\n"' "$DST/Services/Control/IPCService.qml"
+
+grep -nE "textRatio: 0|barFontSize \* 0|horizontalPadding: |spacingBetweenPills: " "$DST/Modules/Bar/Widgets/Workspace.qml"
+echo "mirror rebuilt: $DST"

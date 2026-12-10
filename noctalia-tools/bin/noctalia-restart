@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Single point of truth for restarting noctalia-shell.
+# noctalia-shell.service has Restart=always: killing/launching qs by hand
+# races systemd's own auto-restart and leaves 2 topbars. Always go through
+# systemctl, and flock so two calls to this script can't race each other.
+exec 9>/tmp/noctalia-restart.lock
+flock -n 9 || { echo "noctalia-restart: already running" >&2; exit 1; }
+
+systemctl --user stop noctalia-shell.service
+pkill -x qs 2>/dev/null
+for _ in $(seq 1 20); do pgrep -x qs >/dev/null || break; sleep 0.2; done
+pkill -9 -x qs 2>/dev/null
+
+systemctl --user start noctalia-shell.service
+sleep 1
+pgrep -a -x qs

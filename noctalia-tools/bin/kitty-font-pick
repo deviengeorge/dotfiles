@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# fuzzel picker for the kitty font size (Super+D → "Kitty Font Size").
+cur=$("$HOME/bin/kitty-font")
+size=$({ echo reset; seq 8 32; } | fuzzel --dmenu -p "kitty font (now $cur): ")
+case "$size" in
+  reset) "$HOME/bin/kitty-font" reset ;;
+  '')    : ;;
+  *)     "$HOME/bin/kitty-font" set "$size" ;;
+esac

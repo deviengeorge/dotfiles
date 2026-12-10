@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Kitty font size knob for the noctalia topbar CustomButton.
+#   up / down  step by 1 (clamped 8..32)
+#   reset      back to the desk-mode default (external keyboard plugged or not)
+#   set N      jump straight to size N (clamped 8..32)
+#   no arg     print current size (widget textCommand)
+# ponytail: same sed + SIGUSR1 as kbd-font-watch.sh, no new state file.
+
+CONF="$HOME/.config/kitty/kitty.conf"
+cur=$(sed -nE 's/^font_size ([0-9]+).*/\1/p' "$CONF")
+
+case "$1" in
+  up)    new=$((cur + 1)) ;;
+  down)  new=$((cur - 1)) ;;
+  reset) ls /dev/input/by-id/ 2>/dev/null | grep -qi atom && new=18 || new=14 ;;
+  set)   new=$2 ;;
+  "")    echo "${cur}"; exit 0 ;;
+  *)     echo "usage: kitty-font [up|down|reset|set N]" >&2; exit 1 ;;
+esac
+
+case "$new" in ''|*[!0-9]*) echo "kitty-font: bad size '$new'" >&2; exit 1 ;; esac
+
+[ "$new" -lt 8 ]  && new=8
+[ "$new" -gt 32 ] && new=32
+
+sed -i -E "s/^font_size .*/font_size ${new}.0/" "$CONF"
+pkill -SIGUSR1 -x kitty 2>/dev/null
+echo "${new}"
