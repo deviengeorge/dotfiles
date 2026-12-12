@@ -31,6 +31,7 @@ if [ -z "${SKIP_PACKAGES:-}" ]; then
     "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
   ZC="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins"
   [ -d "$ZC/zsh-autosuggestions" ] || git clone --depth 1 https://github.com/zsh-users/zsh-autosuggestions "$ZC/zsh-autosuggestions"
+  [ -d "$ZC/fzf-tab" ] || git clone --depth 1 https://github.com/Aloxaf/fzf-tab "$ZC/fzf-tab"
   [ -d "$ZC/zsh-syntax-highlighting" ] || git clone --depth 1 https://github.com/zsh-users/zsh-syntax-highlighting "$ZC/zsh-syntax-highlighting"
 fi
 

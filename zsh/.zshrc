@@ -1,9 +1,10 @@
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
+typeset -U path PATH   # dedupe PATH
 export ZSH="$HOME/.oh-my-zsh"
 
-ZSH_THEME="agnosterzak"
+ZSH_THEME=""   # prompt = starship
 
 # Load all config files from ~/.zsh/
 for config_file (~/.zsh/*.zsh); do
@@ -13,27 +14,19 @@ done
 plugins=(
     git
     archlinux
+    fzf-tab           # fuzzy tab completion; load before autosuggestions/highlighting
     zsh-autosuggestions
     zsh-syntax-highlighting
     sudo
     docker
-
-    python
-    pip
-    node
-    npm
-    yarn
-    golang
-    rust
-
-    extract           # Universal archive extractor (works with .tar, .zip, .gz, etc.)
-    z                 # Jump to frequently used directories
-    history           # Enhanced history commands
+    extract           # Universal archive extractor
+    history
     command-not-found # Suggests package to install for missing commands
-    vscode            # VS Code aliases and shortcuts
 )
 
+fpath=(~/.grok/completions/zsh $fpath)   # before compinit (run by oh-my-zsh)
 source $ZSH/oh-my-zsh.sh
+eval "$(zoxide init zsh)"                # z / zi
 
 # sshm completions (must be after oh-my-zsh compinit)
 source /home/devo/Projects/sshm/completions/sshm.zsh
@@ -53,9 +46,9 @@ alias lt='ls --tree'
 source <(fzf --zsh)
 
 HISTFILE=~/.zsh_history
-HISTSIZE=10000
-SAVEHIST=10000
-setopt appendhistory
+HISTSIZE=100000
+SAVEHIST=100000
+setopt appendhistory hist_ignore_all_dups hist_reduce_blanks
 
 eval "$(starship init zsh)"
 export PATH="$HOME/bin:$PATH"
@@ -111,8 +104,6 @@ export CYPRESS_CACHE_FOLDER="$HOME/.cache/Cypress"
 
 # >>> grok installer >>>
 export PATH="$HOME/.grok/bin:$PATH"
-fpath=(~/.grok/completions/zsh $fpath)
-autoload -Uz compinit && compinit -C
 # <<< grok installer <<<
 
 alias claude='claude --dangerously-skip-permissions'
