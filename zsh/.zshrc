@@ -43,6 +43,21 @@ alias la='ls -a'
 alias lla='ls -la'
 alias lt='ls --tree'
 
+# quick launchers (after oh-my-zsh, so they override its git-plugin `lg`)
+alias lg='lazygit'
+alias ld='lazydocker'
+mkcd() { mkdir -p -- "$1" && cd -- "$1" }
+
+# y: yazi that cd's into the last directory on exit (q = cd, Q = stay)
+unalias y 2>/dev/null
+y() {
+  local tmp="$(mktemp -t yazi-cwd.XXXXXX)" cwd
+  command yazi "$@" --cwd-file="$tmp"
+  cwd="$(command cat -- "$tmp")"
+  [[ -n $cwd && $cwd != $PWD ]] && builtin cd -- "$cwd"
+  command rm -f -- "$tmp"
+}
+
 # Set-up FZF key bindings (CTRL R for fuzzy history finder)
 source <(fzf --zsh)
 
