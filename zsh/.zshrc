@@ -46,6 +46,10 @@ alias lt='ls --tree'
 # Set-up FZF key bindings (CTRL R for fuzzy history finder)
 source <(fzf --zsh)
 
+# atuin (history search, rebinds Ctrl+R) and direnv: no-op until installed
+command -v atuin  >/dev/null && eval "$(atuin init zsh)"
+command -v direnv >/dev/null && eval "$(direnv hook zsh)"
+
 HISTFILE=~/.zsh_history
 HISTSIZE=100000
 SAVEHIST=100000

@@ -22,7 +22,7 @@ if [ -z "${SKIP_PACKAGES:-}" ] && command -v pacman >/dev/null; then
   say "Installing packages (pacman asks for your password)"
   sudo pacman -S --needed --noconfirm git stow hyprland kitty zsh neovim yazi fastfetch \
     noctalia quickshell fuzzel libvips starship fzf ripgrep fd zoxide ttf-jetbrains-mono-nerd \
-    keyd pacman-contrib
+    keyd pacman-contrib bat eza lsd git-delta lazygit lazydocker atuin direnv dust duf tldr
 fi
 
 # 2. oh-my-zsh + plugins used by .zshrc
