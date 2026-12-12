@@ -60,6 +60,7 @@ mkdir -p "$HOME/.config/systemd/user" "$HOME/.config/quickshell" "$HOME/.local/b
 say "Linking: ${PKGS[*]}"
 stow --restow -t "$HOME" "${PKGS[@]}"
 systemctl --user daemon-reload 2>/dev/null || true
+command -v ya >/dev/null && (cd "$HOME/.config/yazi" && ya pkg install) || true   # restore locked yazi plugins
 
 # 6. keyd (Caps = Fn layer) lives in /etc, so it is copied, not linked
 if [ -z "${SKIP_PACKAGES:-}" ] && command -v keyd >/dev/null; then
