@@ -10,7 +10,7 @@ set -euo pipefail
 
 REPO="https://github.com/deviengeorge/dotfiles.git"
 DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
-PKGS=(hypr kitty noctalia nvim fastfetch yazi zsh wallpick noctalia-tools island hypremoji monitor-manager scripts)
+PKGS=(git hypr kitty noctalia nvim fastfetch yazi zsh wallpick noctalia-tools island hypremoji monitor-manager scripts)
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
 say() { printf '\033[1;35m==>\033[0m %s\n' "$*"; }
