@@ -31,9 +31,10 @@ eval "$(zoxide init zsh)"                # z / zi
 # sshm completions (must be after oh-my-zsh compinit)
 source /home/devo/Projects/sshm/completions/sshm.zsh
 
-# if [[ -z "$TMUX" ]]; then
-#   fastfetch -c $HOME/.config/fastfetch/config.jsonc
-# fi
+# fastfetch only in a fresh top-level terminal (not tmux, not herdr panes)
+if [[ -z "$TMUX" && -z "$HERDR_ENV" && $SHLVL -le 1 ]]; then
+  fastfetch -c $HOME/.config/fastfetch/config.jsonc
+fi
 
 # Set-up icons for files/directories in terminal using lsd
 alias ls='lsd'

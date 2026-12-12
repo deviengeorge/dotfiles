@@ -5,20 +5,20 @@
       "top": 1
     },
     "color": {
-      "1": "#63ccf8",
-      "2": "#63c8d9"
+      "1": "#63c8ff",
+      "2": "#63c7dc"
     }
   },
   "display": {
     "separator": " 󰑃  ",
     "color": {
-      "keys": "#97ccf8",
-      "title": "#b8c8d9"
+      "keys": "#a7c8ff",
+      "title": "#bdc7dc"
     },
     "percent": {
       "color": {
-        "green": "#d0c0e8",
-        "yellow": "#97ccf8",
+        "green": "#dbbde2",
+        "yellow": "#a7c8ff",
         "red": "#ffb4ab"
       }
     }
@@ -105,6 +105,27 @@
     {
       "type": "swap",
       "key": "│ ├󰓡",
+      "keyColor": "green"
+    },
+    {
+      "type": "disk",
+      "folders": "/",
+      "key": "│ ├",
+      "keyColor": "green"
+    },
+    {
+      "type": "battery",
+      "key": "│ ├",
+      "keyColor": "green"
+    },
+    {
+      "type": "localip",
+      "key": "│ ├",
+      "keyColor": "green"
+    },
+    {
+      "type": "wifi",
+      "key": "│ ├",
       "keyColor": "green"
     },
     {
