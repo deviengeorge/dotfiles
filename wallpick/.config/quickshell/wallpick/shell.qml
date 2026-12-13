@@ -93,7 +93,19 @@ ShellRoot {
 
             // Hyprland layer_rule blurs the real desktop behind this
             Rectangle { anchors.fill: parent; color: "#0a0a0f"; opacity: 0.55 }
-            MouseArea { anchors.fill: parent; onClicked: root.hide() }
+            // Also catches scroll anywhere: mouse wheel and two-finger swipe, either axis.
+            // Touchpads send many small deltas, so accumulate to one card per wheel notch (120).
+            MouseArea {
+                property real scrolled: 0
+                anchors.fill: parent
+                onClicked: root.hide()
+                onWheel: e => {
+                    const d = e.angleDelta;
+                    scrolled += Math.abs(d.x) > Math.abs(d.y) ? d.x : d.y;
+                    for (; scrolled <= -120; scrolled += 120) list.incrementCurrentIndex();
+                    for (; scrolled >= 120; scrolled -= 120) list.decrementCurrentIndex();
+                }
+            }
 
             // All / Light / Dark tabs
             Row {
@@ -187,11 +199,6 @@ ShellRoot {
                 highlightMoveDuration: root.opening ? 0 : 420
                 cacheBuffer: 1600
                 scale: stage.opacity * 0.03 + 0.97
-
-                WheelHandler {
-                    onWheel: e => (e.angleDelta.y || e.angleDelta.x) < 0
-                        ? list.incrementCurrentIndex() : list.decrementCurrentIndex()
-                }
 
                 delegate: Item {
                     id: card
@@ -321,7 +328,7 @@ ShellRoot {
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.top: list.bottom; anchors.topMargin: 48
-                text: "←  →  browse     ↑  ↓  all / light / dark     ⏎  apply     esc  close     type to search"
+                text: "← → / scroll  browse     ↑  ↓  all / light / dark     ⏎  apply     esc  close     type to search"
                 color: "#66ffffff"; font.pixelSize: 13; font.letterSpacing: 1
             }
         }
