@@ -4,13 +4,13 @@
 # Options (env vars):
 #   DOTFILES_DIR=~/dotfiles   where to clone
 #   SKIP_PACKAGES=1           only link configs, install nothing
-#   SKIP_EXTRAS=1             skip padnum and battery-buddy
+#   SKIP_EXTRAS=1             skip padnum, battery-buddy and wallpick
 #   BUDDY_NAME="Sara"         name battery-buddy calls you
 set -euo pipefail
 
 REPO="https://github.com/deviengeorge/dotfiles.git"
 DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
-PKGS=(git hypr kitty noctalia nvim fastfetch yazi zsh wallpick noctalia-tools island hypremoji monitor-manager scripts)
+PKGS=(git hypr kitty noctalia nvim fastfetch yazi zsh noctalia-tools island hypremoji monitor-manager scripts)
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
 say() { printf '\033[1;35m==>\033[0m %s\n' "$*"; }
@@ -76,6 +76,8 @@ if [ -z "${SKIP_EXTRAS:-}" ]; then
   curl -fsSL https://raw.githubusercontent.com/deviengeorge/padnum/main/install.sh | sh
   say "Installing battery-buddy (low-battery popups)"
   BUDDY_NAME="${BUDDY_NAME:-}" bash <(curl -fsSL https://raw.githubusercontent.com/deviengeorge/battery-buddy/main/install.sh)
+  say "Installing wallpick (Alt+W wallpaper picker)"
+  bash <(curl -fsSL https://raw.githubusercontent.com/deviengeorge/wallpick/main/install.sh)
 fi
 
 say "Done. Log out and pick Hyprland, or run: exec zsh"

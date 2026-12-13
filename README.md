@@ -38,7 +38,7 @@ What it does:
 4. Moves any config it would overwrite to `~/.dotfiles-backup/<date>/`.
 5. Links every config into `~` with GNU Stow.
 6. Copies the keyd config to `/etc/keyd` (Caps Lock = Fn layer).
-7. Installs the extras: [padnum](https://github.com/deviengeorge/padnum) and [battery-buddy](https://github.com/deviengeorge/battery-buddy).
+7. Installs the extras: [padnum](https://github.com/deviengeorge/padnum), [battery-buddy](https://github.com/deviengeorge/battery-buddy) and [wallpick](https://github.com/deviengeorge/wallpick).
 
 Options:
 
@@ -46,7 +46,7 @@ Options:
 # Only link the configs, install nothing
 SKIP_PACKAGES=1 bash <(curl -fsSL https://raw.githubusercontent.com/deviengeorge/dotfiles/main/install.sh)
 
-# Skip padnum and battery-buddy
+# Skip padnum, battery-buddy and wallpick
 SKIP_EXTRAS=1 bash <(curl -fsSL https://raw.githubusercontent.com/deviengeorge/dotfiles/main/install.sh)
 
 # Set the name battery-buddy calls you
@@ -80,7 +80,7 @@ stow -D hypr -t ~                                       # remove links
 | 📁 Files | [Yazi](https://yazi-rs.github.io) | Noctalia flavor |
 | ⌨️ Shell | Zsh | oh-my-zsh, Starship, fzf |
 | 📊 Fetch | [Fastfetch](https://github.com/fastfetch-cli/fastfetch) | Several layouts in `themes/` |
-| 🖼️ Wallpapers | wallpick | `Alt + W`: Quickshell carousel over `~/Pictures/wallpapers`, light/dark tabs, sets via Noctalia |
+| 🖼️ Wallpapers | [wallpick](https://github.com/deviengeorge/wallpick) | `Alt + W`: Quickshell carousel over `~/Pictures/wallpapers`, light/dark tabs, sets via Noctalia |
 | 🏝️ Dynamic island | Quickshell | Top-center popups: `focus 25` timer, `remind 20m "standup"`, Claude Code hook |
 | 🔢 Touchpad numpad | [padnum](https://github.com/deviengeorge/padnum) | Hold a key, touchpad becomes a numpad with volume and brightness sliders |
 | 🔋 Battery popups | [battery-buddy](https://github.com/deviengeorge/battery-buddy) | Funny low-battery popups that call you by name |
@@ -128,7 +128,6 @@ dotfiles/
 ├── nvim/       ~/.config/nvim       LazyVim config
 ├── yazi/       ~/.config/yazi       File manager and flavor
 ├── fastfetch/  ~/.config/fastfetch  Fetch layouts
-├── wallpick/  ~/.local/bin + ~/.config/quickshell/wallpick   Alt+W wallpaper picker
 ├── noctalia-tools/  ~/bin             Bar helpers: kitty font size, update count, restart/sync
 ├── island/     ~/.config/quickshell/island + ~/.local/bin   Dynamic island, focus, remind
 ├── hypremoji/  ~/.config/hypremoji  Emoji picker style
