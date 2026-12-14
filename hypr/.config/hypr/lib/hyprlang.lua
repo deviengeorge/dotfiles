@@ -3,8 +3,8 @@
 -- The Lua config API has no `source` for hyprlang files, so we parse the two shapes we need:
 --
 --   vars(path)      `$name = value` lines        (wallust/wallust-hyprland.conf)
---   monitors(path)  `monitor = name,mode,...`    (monitors.conf: nwg-displays / set-monitor.sh,
---                                                 UserConfigs/LaptopDisplay.conf: kbd-font-watch.sh)
+--   monitors(path)  `monitor = name,mode,...`    (monitors.conf: nwg-displays,
+--                                                 LaptopDisplay.conf: watch-external-keyboard.sh)
 --
 -- Missing files are skipped silently (hyprlang `source` of a missing file was an error; here the
 -- rest of the config keeps loading). Files read with io.open are NOT watched for auto-reload; the

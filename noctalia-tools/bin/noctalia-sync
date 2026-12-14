@@ -31,7 +31,7 @@ sed -i -E \
   -e 's/(pointSize: barFontSize \* )0\.75/\10.58/' \
   "$DST/Modules/Bar/Widgets/Workspace.qml"
 
-# `wallpaper refreshAndSetNext` IPC (RejectWallpaper.sh): rescan the folder, then
+# `wallpaper refreshAndSetNext` IPC (reject-wallpaper.sh): rescan the folder, then
 # advance once the scan finishes, so a just-moved file is never picked again.
 perl -0pi -e 's/^(  function restartRandomWallpaperTimer\(\) \{)/  function refreshAndSetNextWallpaper() {
     refreshWallpapersList();

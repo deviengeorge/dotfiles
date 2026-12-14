@@ -4,7 +4,7 @@
 #   reset      back to the desk-mode default (external keyboard plugged or not)
 #   set N      jump straight to size N (clamped 8..32)
 #   no arg     print current size (widget textCommand)
-# ponytail: same sed + SIGUSR1 as kbd-font-watch.sh, no new state file.
+# ponytail: same sed + SIGUSR1 as watch-external-keyboard.sh, no new state file.
 
 CONF="$HOME/.config/kitty/kitty.conf"
 cur=$(sed -nE 's/^font_size ([0-9]+).*/\1/p' "$CONF")

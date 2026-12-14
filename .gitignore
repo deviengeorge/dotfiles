@@ -3,7 +3,6 @@
 *.bak-*
 _archive-*/
 lua-staging/
-hypr/.config/hypr/animations/archive/
 .zsh_secrets
 *secret*
 *.pem
